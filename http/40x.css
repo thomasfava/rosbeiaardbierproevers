@@ -1,0 +1,87 @@
+:root {
+    color-scheme: light dark;
+    --hops-green: #76981F;
+    --floral-white: #FEF9EF;
+    --stout-black: #162521;
+    --fresh-green: #E5F9E0;
+    --pellets-green: #637633;
+    --transition-cosmetic: color 0.3s cubic-bezier(0.12, 0, 0.39, 0), text-decoration-color 0.3s cubic-bezier(0.12, 0, 0.39, 0), fill 0.3s cubic-bezier(0.12, 0, 0.39, 0);
+}
+
+body {
+    font-family: "Source Sans Pro", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    background-color: light-dark(var(--floral-white), var(--stout-black));
+    color: light-dark(var(--stout-black), var(--floral-white));
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(20%, 620px) minmax(1.5rem, 1fr);
+    row-gap: 2rem;
+    margin-block: 1rem;
+
+    & > * {
+        grid-column: 2 / 3;
+    }
+}
+
+*:focus-visible {
+    outline: 2px solid light-dark(var(--hops-green), var(--hops-green));
+    outline-offset: 0.2rem;
+}
+
+*::selection {
+    background-color: light-dark(color-mix(in srgb, var(--fresh-green) 100%, transparent), color-mix(in srgb, var(--pellets-green) 40%, transparent));
+    color: light-dark(var(--pellets-green), var(--fresh-green));
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+h1 {
+    display: block;
+    font-family: "Sorts Mill Goudy", serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    margin-block: 0 0.5rem;
+}
+
+p {
+    font-size: 1.15rem;
+    margin-block: 0.75rem;
+    text-wrap: pretty;
+}
+
+
+a {
+    font-weight: 400;
+    color: light-dark(var(--stout-black), var(--floral-white));
+    text-decoration-color: light-dark(var(--hops-green), var(--hops-green));
+    text-underline-offset: 0.2rem;
+    text-decoration-thickness: 0.1rem;
+    transition: var(--transition-cosmetic);
+
+    &:hover,
+    &:focus {
+        color: light-dark(var(--stout-black), var(--floral-white));
+        text-decoration-color: light-dark(var(--pellets-green), var(--fresh-green));
+    }
+
+    &::selection {
+        text-decoration-color: light-dark(var(--pellets-green), var(--fresh-green));
+    }
+}
+
+svg {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 380px;
+    margin-inline: auto;
+}
